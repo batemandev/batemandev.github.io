@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <meta name="description" content="Minecraft Bedrock add-ons, Endstone plugins and server systems by Bateman, running on live servers.">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Bateman — Minecraft Bedrock Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261203">
+    <link rel="stylesheet" href="anim.css?v=20261207">
+    <script src="anim.js?v=20261207" defer></script>
+    <script>document.documentElement.classList.add('zz-js');</script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scan-line"></div>
+
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="logo">
+                <img src="images/web/avatar.webp" alt="Bateman Logo" class="logo-image">
+                <span>BATE CREATIONS</span>
+            </a>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search projects & servers..." autocomplete="off">
+                    <button class="search-btn" id="searchBtn" aria-label="Search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                    </button>
+                </div>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="minecraft.html" class="active">Minecraft</a></li>
+                <li><a href="discord.html">Discord</a></li>
+                <li><a href="websites.html">Websites</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+
+            <a href="https://discord.gg/Aa6eBEkUMk" target="_blank" class="nav-cta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                Discord
+            </a>
+
+            <button type="button" class="mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content" id="main">
+        <section id="home" class="section hero-wrap">
+            <div class="section-label">// minecraft</div>
+            <div class="hero-inner">
+                <div class="avatar-container">
+                    <div class="avatar-frame"></div>
+                    <img src="images/web/avatar.webp" alt="Bateman Avatar" class="avatar" loading="eager" crossorigin="anonymous">
+                </div>
+                <div class="hero-text">
+                    <h1>Minecraft Bedrock development<span class="terminal-cursor"></span></h1>
+                    <p class="hero-sub">I build add-ons, Endstone plugins, and the server-side systems that keep Bedrock realms running smoothly — economies, anti-cheat, staff tools, and more.</p>
+                    <div class="hero-badges">
+                        <span class="badge badge-blue">&#9935;&#65039; Add-ons</span>
+                        <span class="badge badge-blue">&#128268; Plugins</span>
+                        <span class="badge badge-blue">&#127760; Server systems</span>
+                        <span class="badge badge-dim">Open to Commissions</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="https://discord.gg/Aa6eBEkUMk" target="_blank" class="btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                            Message on Discord
+                        </a>
+                        <a href="https://github.com/batemandev" target="_blank" class="btn-secondary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.1.82-.26.82-.58v-2.17c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.09 1.83 1.23 1.83 1.23 1.06 1.82 2.8 1.3 3.48.99.1-.77.41-1.3.75-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                            GitHub &#8599;
+                        </a>
+                        <a href="https://youtube.com/@batemandev" target="_blank" class="btn-secondary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+                            YouTube &#8599;
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">8+</div>
+                            <div class="hero-stat-label">Servers powered</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">10+</div>
+                            <div class="hero-stat-label">Addons shipped</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">50k+</div>
+                            <div class="hero-stat-label">Players reached</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section id="showcase" class="section">
+            <div class="section-label">// showcase</div>
+            <div class="section-head">
+                <h2>In the wild</h2>
+                <p class="section-desc">Screenshots and clips from add-ons running on live servers.</p>
+            </div>
+            <div class="yt-grid" id="showcaseGrid">
+
+                <div class="tweet-card">
+                    <div class="tweet-thumb tweet-media">
+                        <picture><source type="image/webp" srcset="images/thumbs/auction-listings-640.webp 640w, images/thumbs/auction-listings-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 560px"><img src="images/thumbs/auction-listings.jpg" alt="Auction House screenshot" loading="lazy" decoding="async"></picture>
+                        <div class="tweet-hover-panel">
+                            <a href="https://ko-fi.com/s/9c92ac32f8" target="_blank" class="tweet-link">Get this addon →</a>
+                        </div>
+                    </div>
+                    <div class="tweet-meta">
+                        <img src="images/web/avatar.webp" alt="Bateman" class="tweet-avatar">
+                        <div>
+                            <div class="tweet-title">New auction house UI just shipped</div>
+                            <div class="tweet-handle">@batemandev</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tweet-card">
+                    <div class="tweet-thumb tweet-media">
+                        <picture><source type="image/webp" srcset="images/thumbs/better-bow-settings-640.webp 640w, images/thumbs/better-bow-settings-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 560px"><img src="images/thumbs/better-bow-settings.jpg" alt="Better Bow Snapshot" loading="lazy" decoding="async"></picture>
+                        <div class="tweet-hover-panel">
+                            <a href="https://www.curseforge.com/minecraft-bedrock/addons/better-bow" target="_blank" class="tweet-link">Download →</a>
+                        </div>
+                    </div>
+                    <div class="tweet-meta">
+                        <img src="images/web/avatar.webp" alt="Bateman" class="tweet-avatar">
+                        <div>
+                            <div class="tweet-title">Better Bow — archery enhancement addon</div>
+                            <div class="tweet-handle">@batemandev</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tweet-card">
+                    <div class="tweet-thumb tweet-media">
+                        <picture><source type="image/webp" srcset="images/thumbs/json-ui-profile-640.webp 640w, images/thumbs/json-ui-profile-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 560px"><img src="images/thumbs/json-ui-profile.jpg" alt="Profile menu screenshot" loading="lazy" decoding="async"></picture>
+                        <div class="tweet-hover-panel">
+                            <a href="https://shuji.pro/" target="_blank" class="tweet-link">Check it out →</a>
+                        </div>
+                    </div>
+                    <div class="tweet-meta">
+                        <img src="images/web/avatar.webp" alt="Bateman" class="tweet-avatar">
+                        <div>
+                            <div class="tweet-title">JSON UI — Profile menu</div>
+                            <div class="tweet-handle">@batemandev</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tweet-card">
+                    <div class="tweet-thumb tweet-media">
+                        <picture><source type="image/webp" srcset="images/thumbs/json-ui-cosmetics-640.webp 640w, images/thumbs/json-ui-cosmetics-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 560px"><img src="images/thumbs/json-ui-cosmetics.jpg" alt="Cosmetics menu screenshot" loading="lazy" decoding="async"></picture>
+                        <div class="tweet-hover-panel">
+                            <a href="https://shuji.pro/" target="_blank" class="tweet-link">Check it out →</a>
+                        </div>
+                    </div>
+                    <div class="tweet-meta">
+                        <img src="images/web/avatar.webp" alt="Bateman" class="tweet-avatar">
+                        <div>
+                            <div class="tweet-title">JSON UI — Cosmetics menu</div>
+                            <div class="tweet-handle">@batemandev</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+<section id="skills" class="section">
+            <div class="section-label">// skills</div>
+            <div class="section-head">
+                <h2>Tech stack</h2>
+                <p class="section-desc">Languages, tools, and platforms I work with confidently.</p>
+            </div>
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <p class="card-label">// languages</p>
+                    <div class="skill-icon-grid">
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#3178C6"/><path d="M17.8 17.9v1.5c.2.2.6.4 1 .5.4.1.8.2 1.3.2.4 0 .8-.1 1.2-.2.4-.1.7-.3 1-.5.3-.2.5-.5.6-.8.1-.3.2-.7.2-1.1 0-.3 0-.6-.1-.8-.1-.2-.2-.4-.4-.6-.2-.2-.4-.3-.7-.5-.3-.1-.6-.3-1-.4-.3-.1-.5-.2-.7-.3-.2-.1-.3-.2-.4-.3-.1-.1-.1-.2-.2-.3 0-.1-.1-.2-.1-.3 0-.1 0-.2.1-.3.1-.1.1-.2.2-.2.1-.1.2-.1.4-.2.1 0 .3-.1.5-.1.1 0 .3 0 .4.1.2 0 .3.1.5.1.1.1.3.1.4.2.1.1.2.1.3.2v-1.4c-.2-.1-.4-.2-.7-.2-.3-.1-.6-.1-.9-.1-.4 0-.8.1-1.1.2-.3.1-.6.3-.9.5-.2.2-.4.4-.6.7-.1.3-.2.6-.2.9 0 .6.2 1.1.5 1.4.3.4.8.7 1.5 1l.7.3c.2.1.4.2.5.2.1.1.2.2.3.3.1.1.1.2.1.3 0 .1 0 .2-.1.3-.1.1-.1.2-.2.3-.1.1-.2.1-.4.2-.2 0-.3.1-.5.1-.4 0-.7-.1-1.1-.2-.4-.1-.7-.4-.9-.6zm-3.5-4.4H17v-1.4H11v1.4h2.3V24h2v-10.5z" fill="#fff"/></svg>
+                            </div>
+                            <span class="skill-icon-label">TypeScript</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#F7DF1E"/><path d="M18.7 24c.5.8 1.1 1.4 2.3 1.4 1 0 1.6-.5 1.6-1.1 0-.8-.6-1.1-1.7-1.6l-.6-.2c-1.7-.7-2.8-1.6-2.8-3.5 0-1.7 1.3-3 3.4-3 1.5 0 2.5.5 3.3 1.8l-1.8 1.1c-.4-.7-.8-1-1.5-1-.7 0-1.1.4-1.1 1 0 .7.4 1 1.5 1.5l.6.2c2 .9 3.1 1.7 3.1 3.7 0 2.1-1.7 3.2-3.9 3.2-2.2 0-3.6-1-4.3-2.4L18.7 24zm-9.2.2c.4.6.7 1.1 1.5 1.1.8 0 1.2-.3 1.2-1.5v-8h2.3v8c0 2.5-1.4 3.6-3.5 3.6-1.9 0-3-1-3.5-2.2l2-.9z" fill="#000"/></svg>
+                            </div>
+                            <span class="skill-icon-label">JavaScript</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#264de4"/><path d="M6 28l-2-22h24l-2 22-10 3-10-3z" fill="#264de4"/><path d="M16 28.5l8.1-2.2 1.7-19.3H16v21.5z" fill="#2965f1"/><path d="M19.5 19.5l.5-5.5H16v-3.5h7.6l-.2 1.9-1.8 10.6L16 24.5v-3.8l3.5-1.2zm-3.5-9h-7.4l.3 3h7.1V10.5z" fill="#fff"/><path d="M12.5 19.5l-.2-2.5H16v-3h-7.5l.5 6.5L16 22.2v-3.7l-3.5 1z" fill="#EBEBEB"/></svg>
+                            </div>
+                            <span class="skill-icon-label">CSS</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pyg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#387EB8"/><stop offset="100%" stop-color="#FFD43B"/></linearGradient></defs><rect width="32" height="32" rx="3" fill="#1E415E"/><path d="M16 4c-2.6 0-5 .5-6.6 1.3C7.6 6.3 7 7.6 7 9v2h9v1H7c-1.4 0-3.5.9-4 4-.5 3.5-.5 5.5 0 9 .4 2.6 1.3 4 2.6 4h1.6v-2.4c0-1.7 1.5-3.2 3.3-3.2H20c1.5 0 2.7-1.2 2.7-2.7V9c0-1.4-1.2-2.6-2.7-2.9C18.8 4.5 17.4 4 16 4zm-2.9 3.5c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1z" fill="#387EB8"/><path d="M16 28c2.6 0 5-.5 6.6-1.3 1.8-1 2.4-2.3 2.4-3.7v-2H16v-1h9c1.4 0 3.5-.9 4-4 .5-3.5.5-5.5 0-9-.4-2.6-1.3-4-2.6-4H24.8v2.4c0 1.7-1.5 3.2-3.3 3.2H12c-1.5 0-2.7 1.2-2.7 2.7V23c0 1.4 1.2 2.6 2.7 2.9 1.2.5 2.6 1 4 1.1zm2.9-3.5c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z" fill="#FFD43B"/></svg>
+                            </div>
+                            <span class="skill-icon-label">Python</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <p class="card-label">// minecraft</p>
+                    <div class="skill-icon-grid">
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box skill-icon-box-text">
+                                <span style="color:#5D9C47;font-family:monospace;font-size:9px;font-weight:700;">SCRIPT<br>API</span>
+                            </div>
+                            <span class="skill-icon-label">Script API</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#1a2230"/><rect x="4" y="6" width="24" height="3" rx="1" fill="#5D9C47"/><rect x="4" y="12" width="20" height="2" rx="1" fill="#7a8fa6"/><rect x="4" y="17" width="22" height="2" rx="1" fill="#7a8fa6"/><rect x="4" y="22" width="16" height="2" rx="1" fill="#7a8fa6"/></svg>
+                            </div>
+                            <span class="skill-icon-label">Behavior Packs</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#1a2230"/><circle cx="16" cy="14" r="7" fill="none" stroke="#40A4DF" stroke-width="2"/><path d="M10 14 Q16 8 22 14 Q16 20 10 14Z" fill="#40A4DF" opacity="0.3"/><rect x="14" y="20" width="4" height="6" rx="1" fill="#40A4DF"/></svg>
+                            </div>
+                            <span class="skill-icon-label">Resource Packs</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#1a1a2e"/><path d="M16 5c-2.6 0-5 .5-6.6 1.3C7.6 7.3 7 8.6 7 10v2h9v1H7c-1.4 0-3.5.9-4 4-.5 3.5-.5 5.5 0 9 .4 2.6 1.3 4 2.6 4h1.6v-2.4c0-1.7 1.5-3.2 3.3-3.2H20c1.5 0 2.7-1.2 2.7-2.7V10c0-1.4-1.2-2.6-2.7-2.9C18.8 5.5 17.4 5 16 5zm-2.9 3.5c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1z" fill="#387EB8" opacity="0.85"/><path d="M16 27c2.6 0 5-.5 6.6-1.3 1.8-1 2.4-2.3 2.4-3.7v-2H16v-1h9c1.4 0 3.5-.9 4-4 .5-3.5.5-5.5 0-9-.4-2.6-1.3-4-2.6-4H24.8v2.4c0 1.7-1.5 3.2-3.3 3.2H12c-1.5 0-2.7 1.2-2.7 2.7V22c0 1.4 1.2 2.6 2.7 2.9 1.2.5 2.6 1 4 1.1zm2.9-3.5c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z" fill="#FFD43B" opacity="0.85"/></svg>
+                            </div>
+                            <span class="skill-icon-label">Endstone</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <p class="card-label">// tools &amp; platforms</p>
+                    <div class="skill-icon-grid">
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#5865F2"/><path d="M22.5 9a19 19 0 0 0-4.7-1.5c-.2.4-.4.9-.6 1.3a17.5 17.5 0 0 0-5.4 0 12 12 0 0 0-.6-1.3A19 19 0 0 0 6.5 9C3.7 13.3 3 17.5 3.3 21.6a19.3 19.3 0 0 0 5.9 3c.5-.7.9-1.4 1.2-2.1-.7-.3-1.3-.6-1.9-1 .2-.1.3-.3.5-.4a13.7 13.7 0 0 0 11.9 0l.5.4c-.6.4-1.3.7-1.9 1 .3.7.7 1.4 1.2 2.1a19.1 19.1 0 0 0 5.9-3c.5-4.8-.8-9-3.6-12.6zM12 19c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3c1.2 0 2.1 1 2 2.3 0 1.3-.9 2.3-2 2.3zm8 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3c1.2 0 2.1 1 2 2.3 0 1.3-.9 2.3-2 2.3z" fill="#fff"/></svg>
+                            </div>
+                            <span class="skill-icon-label">Discord</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#1a2a1a"/><path d="M16 4l11 6.3v12.4L16 29 5 22.7V10.3L16 4z" fill="none" stroke="#539e43" stroke-width="1.5"/><path d="M16 8.5l7.5 4.3v8.4L16 25.5 8.5 21.2v-8.4L16 8.5z" fill="#539e43" opacity="0.15"/><text x="10" y="20" font-family="monospace" font-size="7.5" font-weight="bold" fill="#539e43">node</text></svg>
+                            </div>
+                            <span class="skill-icon-label">Node.js</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#F05032"/><path d="M29.5 14.6L17.4 2.5a1.7 1.7 0 0 0-2.4 0L12.5 5l3 3a2 2 0 0 1 2.6 2.6l2.9 2.9a2 2 0 1 1-1.2 1.2l-2.7-2.7v7a2 2 0 1 1-1.6 0V12a2 2 0 0 1-1.1-2.6L11.5 6.5 2.5 15.5a1.7 1.7 0 0 0 0 2.4l12.1 12.1a1.7 1.7 0 0 0 2.4 0l12.5-12.5a1.7 1.7 0 0 0 0-2.9z" fill="#fff"/></svg>
+                            </div>
+                            <span class="skill-icon-label">Git</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#161b22"/><path d="M16 4C9.37 4 4 9.37 4 16c0 5.3 3.44 9.8 8.2 11.37.6.1.82-.26.82-.58v-2.17c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.09 1.83 1.23 1.83 1.23 1.06 1.82 2.8 1.3 3.48.99.1-.77.41-1.3.75-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57C24.56 25.8 28 21.3 28 16c0-6.63-5.37-12-12-12z" fill="#fff"/></svg>
+                            </div>
+                            <span class="skill-icon-label">GitHub</span>
+                        </div>
+
+                        <div class="skill-icon-item">
+                            <div class="skill-icon-box">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#007ACC"/><path d="M23 5l-9 9-4-3-2 2 4 3-4 3 2 2 4-3 9 9 4-2V7l-4-2zm2 19.5l-7.5-6.5 7.5-6.5v13z" fill="#fff"/></svg>
+                            </div>
+                            <span class="skill-icon-label">VS Code</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <p class="card-label">// currently learning</p>
+                    <div class="skill-icon-grid">
+
+                        <div class="skill-icon-item skill-icon-item-dim">
+                            <div class="skill-icon-box skill-icon-box-dim">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#20232A" opacity="0.6"/><g fill="none" stroke="#61DAFB" stroke-width="1.3" opacity="0.6"><ellipse cx="16" cy="16" rx="11" ry="4.2"/><ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(120 16 16)"/></g><circle cx="16" cy="16" r="2" fill="#61DAFB" opacity="0.6"/></svg>
+                            </div>
+                            <span class="skill-icon-label">React</span>
+                        </div>
+
+                        <div class="skill-icon-item skill-icon-item-dim">
+                            <div class="skill-icon-box skill-icon-box-dim">
+                                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="3" fill="#0f172a" opacity="0.7"/><path d="M6 10h20M6 16h14M6 22h18" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.6"/></svg>
+                            </div>
+                            <span class="skill-icon-label">Tailwind CSS</span>
+                        </div>
+
+                        <div class="skill-icon-item skill-icon-item-dim">
+                            <div class="skill-icon-box skill-icon-box-dim skill-icon-box-text">
+                                <span style="color:#888;font-family:monospace;font-size:8px;font-weight:700;">ADV<br>API</span>
+                            </div>
+                            <span class="skill-icon-label">API Design</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+<section id="projects" class="section">
+            <div class="section-label">// projects</div>
+            <div class="section-head">
+                <h2>Addons &amp; Plugins</h2>
+                <p class="section-desc">Public and commercial Minecraft Bedrock addons, plugins, and tools I've shipped.</p>
+            </div>
+            <div class="portfolio-filter" role="group" aria-label="Filter projects">
+                <button class="filter-btn active" data-filter="all">◈ All</button>
+                <button class="filter-btn" data-filter="mcaddon">⛏️ McAddon</button>
+                <button class="filter-btn" data-filter="plugin">🔌 Plugin</button>
+            </div>
+            <div class="zz-list" id="projectsGrid">
+
+                <article class="project-card zz-item zz-a" data-type="mcaddon">
+                    <div class="card-img zz-media">
+                        <picture><source type="image/webp" srcset="images/thumbs/auction-house-640.webp 640w, images/thumbs/auction-house-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 760px"><img src="images/thumbs/auction-house.jpg" alt="Auction House" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-cyan">MCADDON</span>
+                    </div>
+                    <div class="zz-text">
+                        <span class="zz-num">01</span>
+                        <h3>Auction House</h3>
+                        <p>Turn your server into a bustling marketplace. Players buy, sell, and trade items seamlessly — creating a thriving in-game economy.</p>
+                        <div class="tech-row">
+                            <span class="tech-chip">TypeScript</span>
+                            <span class="tech-chip">@minecraft/server</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://ko-fi.com/s/9c92ac32f8" class="btn-card-primary" target="_blank">Download</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card zz-item zz-b" data-type="plugin">
+                    <div class="zz-text">
+                        <span class="zz-num">02</span>
+                        <h3>Alt Detection</h3>
+                        <p>Endstone plugin that catches alternative accounts. Essential for combating ban-evasion on Bedrock servers.</p>
+                        <div class="tech-row">
+                            <span class="tech-chip">Python</span>
+                            <span class="tech-chip">Endstone API</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/batemandev/endstone-alt-detection" class="btn-card-primary" target="_blank">Download</a>
+                            <a href="https://www.youtube.com/watch?v=pM0z3cxyDic" class="btn-card-secondary" target="_blank">Preview</a>
+                        </div>
+                    </div>
+                    <div class="card-img zz-media" data-yt="pM0z3cxyDic">
+                        <picture><source type="image/webp" srcset="images/thumbs/alt-detection-640.webp 640w, images/thumbs/alt-detection-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 760px"><img src="images/thumbs/alt-detection.jpg" alt="Alt Detection" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <button class="play-btn" type="button" aria-label="Play preview video"><span class="play-btn-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+                        <span class="card-tag tag-purple">ENDSTONE</span>
+                    </div>
+                </article>
+
+                <article class="project-card zz-item zz-c" data-type="mcaddon">
+                    <div class="card-img zz-media" data-yt="amPW4cX-RcE">
+                        <picture><source type="image/webp" srcset="images/thumbs/anti-under-armor-640.webp 640w, images/thumbs/anti-under-armor-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 760px"><img src="images/thumbs/anti-under-armor.jpg" alt="Anti-Under Armor" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <button class="play-btn" type="button" aria-label="Play preview video"><span class="play-btn-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+                        <span class="card-tag tag-cyan">MCADDON</span>
+                    </div>
+                    <div class="zz-text">
+                        <span class="zz-num">03</span>
+                        <h3>Anti-Under Armor</h3>
+                        <p>Prevents players from attacking unless wearing matching armor tier — ensuring fair, balanced PvP across all encounters.</p>
+                        <div class="tech-row">
+                            <span class="tech-chip">TypeScript</span>
+                            <span class="tech-chip">@minecraft/server</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://www.youtube.com/watch?v=amPW4cX-RcE" class="btn-card-secondary" target="_blank">Preview</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card zz-item zz-a" data-type="mcaddon">
+                    <div class="card-img zz-media" data-yt="9az_--Rn7RQ">
+                        <picture><source type="image/webp" srcset="images/thumbs/anti-combat-log-640.webp 640w, images/thumbs/anti-combat-log-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 760px"><img src="images/thumbs/anti-combat-log.jpg" alt="Anti Combat Log" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <button class="play-btn" type="button" aria-label="Play preview video"><span class="play-btn-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+                        <span class="card-tag tag-cyan">MCADDON</span>
+                    </div>
+                    <div class="zz-text">
+                        <span class="zz-num">04</span>
+                        <h3>Anti-Combat Log</h3>
+                        <p>If a player disconnects mid-combat, their items are dropped. Fully configurable to match your server's PvP ruleset.</p>
+                        <div class="tech-row">
+                            <span class="tech-chip">TypeScript</span>
+                            <span class="tech-chip">@minecraft/server</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://ko-fi.com/s/9dbb64bacd" class="btn-card-primary" target="_blank">Download</a>
+                            <a href="https://www.youtube.com/watch?v=9az_--Rn7RQ" class="btn-card-secondary" target="_blank">Preview</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card zz-item zz-b" data-type="mcaddon">
+                    <div class="zz-text">
+                        <span class="zz-num">05</span>
+                        <h3>Staff Mode</h3>
+                        <p>Lets admins handle moderation without disrupting their normal player experience. Ideal for survival and competitive servers.</p>
+                        <div class="tech-row">
+                            <span class="tech-chip">TypeScript</span>
+                            <span class="tech-chip">@minecraft/server</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://www.youtube.com/watch?v=Z4_F_yuHOkM" class="btn-card-secondary" target="_blank">Preview</a>
+                        </div>
+                    </div>
+                    <div class="card-img zz-media" data-yt="Z4_F_yuHOkM">
+                        <picture><source type="image/webp" srcset="images/thumbs/staff-mode-640.webp 640w, images/thumbs/staff-mode-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 760px"><img src="images/thumbs/staff-mode.jpg" alt="Staff Mode" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <button class="play-btn" type="button" aria-label="Play preview video"><span class="play-btn-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+                        <span class="card-tag tag-cyan">MCADDON</span>
+                    </div>
+                </article>
+
+                <article class="project-card zz-item zz-c" data-type="mcaddon">
+                    <div class="card-img zz-media" data-yt="LMdf0Yqaybw">
+                        <picture><source type="image/webp" srcset="images/thumbs/government-mode-640.webp 640w, images/thumbs/government-mode-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 760px"><img src="images/thumbs/government-mode.jpg" alt="Government Mode" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <button class="play-btn" type="button" aria-label="Play preview video"><span class="play-btn-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+                        <span class="card-tag tag-cyan">MCADDON</span>
+                    </div>
+                    <div class="zz-text">
+                        <span class="zz-num">06</span>
+                        <h3>Government Mode</h3>
+                        <p>Utilizes everything your server can offer — essentially makes you the government of your Bedrock world.</p>
+                        <div class="tech-row">
+                            <span class="tech-chip">TypeScript</span>
+                            <span class="tech-chip">@minecraft/server</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://www.youtube.com/watch?v=LMdf0Yqaybw" class="btn-card-secondary" target="_blank">Preview</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card zz-item zz-a" data-type="mcaddon">
+                    <div class="card-img zz-media">
+                        <picture><source type="image/webp" srcset="images/thumbs/better-bow-640.webp 640w, images/thumbs/better-bow-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 760px"><img src="images/thumbs/better-bow.jpg" alt="Better Bow" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-cyan">MCADDON</span>
+                    </div>
+                    <div class="zz-text">
+                        <span class="zz-num">07</span>
+                        <h3>Better Bow</h3>
+                        <p>Lightweight Bedrock pack that enhances archery with improved feedback and gameplay information during combat.</p>
+                        <div class="tech-row">
+                            <span class="tech-chip">Resource Pack</span>
+                            <span class="tech-chip">Behavior Pack</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://mcpedl.com/better-bow/" class="btn-card-primary" target="_blank">Download</a>
+                            <a href="https://mcpedl.com/better-bow/" class="btn-card-secondary" target="_blank">Preview</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+<section id="servers" class="section">
+            <div class="section-label">// servers</div>
+            <div class="section-head">
+                <h2>Realms &amp; Servers</h2>
+                <p class="section-desc">Minecraft Bedrock networks and realms I've built systems for.</p>
+            </div>
+            <div class="portfolio-filter" role="group" aria-label="Filter servers">
+                <button class="filter-btn active" data-filter="all">◈ All</button>
+                <button class="filter-btn" data-filter="active">🟢 Active</button>
+                <button class="filter-btn" data-filter="in-development">🔵 In Dev</button>
+                <button class="filter-btn" data-filter="hiatus">🟡 Hiatus</button>
+            </div>
+            <div class="cards-grid" id="serversGrid">
+
+                <a href="https://discord.gg/5-frame-studios-549066921945858050" class="card" target="_blank" data-status="active">
+                    <div class="card-img">
+                        <picture><source type="image/webp" srcset="images/thumbs/5fs-survival-640.webp 640w, images/thumbs/5fs-survival-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 400px"><img src="images/thumbs/5fs-survival.jpg" alt="5FS Survival" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-green">ACTIVE</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>5FS Survival</h3>
+                        <p>5 Frame Studios is an official Marketplace partner with 50+ members. Relaunched their Minecraft Bedrock SMP on August 26, 2024.</p>
+                        <span class="card-link-hint">Visit server →</span>
+                    </div>
+                </a>
+
+                <a href="https://discord.gg/WRqeryN" class="card" target="_blank" data-status="in-development">
+                    <div class="card-img">
+                        <picture><source type="image/webp" srcset="images/thumbs/auron-mc-640.webp 640w, images/thumbs/auron-mc-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 400px"><img src="images/thumbs/auron-mc.jpg" alt="Auron Lifesteal" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-blue">IN DEV</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Auron MC</h3>
+                        <p>A Minecraft Bedrock Lifesteal Server focused on top-tier, user-friendly RPG-like experiences for all players.</p>
+                        <span class="card-link-hint">Visit server →</span>
+                    </div>
+                </a>
+
+                <a href="https://discord.gg/endercraftsmp" class="card" target="_blank" data-status="in-development">
+                    <div class="card-img">
+                        <picture><source type="image/webp" srcset="images/thumbs/endercraft-smp-640.webp 640w, images/thumbs/endercraft-smp-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 400px"><img src="images/thumbs/endercraft-smp.jpg" alt="EnderCraft SMP" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-blue">IN DEV</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>EnderCraft SMP</h3>
+                        <p>Competitive, community-driven Bedrock realm where survival, PvP, and strategy collide. No hand-holding — rewards smart gameplay.</p>
+                        <span class="card-link-hint">Visit server →</span>
+                    </div>
+                </a>
+
+                <a href="https://discord.gg/nexussmp" class="card" target="_blank" data-status="active">
+                    <div class="card-img">
+                        <picture><source type="image/webp" srcset="images/thumbs/nexus-smp-640.webp 640w, images/thumbs/nexus-smp-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 400px"><img src="images/thumbs/nexus-smp.jpg" alt="Nexus SMP" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-green">ACTIVE</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Nexus SMP</h3>
+                        <p>Innovative Bedrock SMP with TPA, Shops, Custom UI, smooth animations, and enhanced lighting optimized for all devices.</p>
+                        <span class="card-link-hint">Visit server →</span>
+                    </div>
+                </a>
+
+                <a href="https://discord.gg/KZxyEyXSYR" class="card" target="_blank" data-status="in-development">
+                    <div class="card-img">
+                        <picture><source type="image/webp" srcset="images/thumbs/nexus-prisons-640.webp 640w, images/thumbs/nexus-prisons-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 400px"><img src="images/thumbs/nexus-prisons.jpg" alt="Nexus Prisons" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-blue">IN DEV</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Nexus Prisons</h3>
+                        <p>Ultimate prison adventure with rank progression, PvP mines with rare ores, and high-stakes resource competition.</p>
+                        <span class="card-link-hint">Visit server →</span>
+                    </div>
+                </a>
+
+                <a href="https://discord.gg/sPq96AwRKK" class="card" target="_blank" data-status="in-development">
+                    <div class="card-img">
+                        <picture><source type="image/webp" srcset="images/thumbs/rustic-kitpvp-640.webp 640w, images/thumbs/rustic-kitpvp-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 400px"><img src="images/thumbs/rustic-kitpvp.jpg" alt="Rustic KitPvP" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-blue">IN DEV</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Rustic KitPvP</h3>
+                        <p>Competitive KitPvP Server for Bedrock Edition — arena-based PvP with multiple gamemodes.</p>
+                        <span class="card-link-hint">Visit server →</span>
+                    </div>
+                </a>
+
+                <a href="https://discord.gg/CmgHUfacFW" class="card" target="_blank" data-status="hiatus">
+                    <div class="card-img">
+                        <picture><source type="image/webp" srcset="images/thumbs/xans-skygen-640.webp 640w, images/thumbs/xans-skygen-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 400px"><img src="images/thumbs/xans-skygen.jpg" alt="Xans Skygen" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-yellow">HIATUS</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Xans Skygen</h3>
+                        <p>Private plot server with 40+ generators, black market trading, competitive leagues, and a fair anti-cheat.</p>
+                        <span class="card-link-hint">Visit server →</span>
+                    </div>
+                </a>
+
+                <a href="https://discord.gg/VqfmcX8kZU" class="card" target="_blank" data-status="active">
+                    <div class="card-img">
+                        <picture><source type="image/webp" srcset="images/thumbs/hcv-kit-pvp-640.webp 640w, images/thumbs/hcv-kit-pvp-1280.webp 1280w" sizes="(max-width: 768px) 100vw, 400px"><img src="images/thumbs/hcv-kit-pvp.jpg" alt="HCV KitPvP" loading="lazy" decoding="async"></picture>
+                        <div class="card-overlay"></div>
+                        <span class="card-tag tag-green">ACTIVE</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>HCV KitPvP</h3>
+                        <p>Fast-paced crystal PvP server with leaderboards, auto vaults, and an underarmor kill system. Available on all devices.</p>
+                        <span class="card-link-hint">Visit server →</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+<section id="contact" class="section contact-section">
+            <div class="section-label">// contact</div>
+            <div class="section-head">
+                <h2>Let's build something</h2>
+                <p class="section-desc">You don't need to wait for an email back — just send a message and we'll discuss your project swiftly!</p>
+            </div>
+            <div class="contact-actions">
+                <a href="https://discord.gg/Aa6eBEkUMk" target="_blank" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                    Message on Discord
+                </a>
+            </div>
+        </section>    </main>
+
+    <footer>
+        <p>© <span data-year>2026</span> Bate Creations — Not affiliated with Mojang.</p>
+        <div class="footer-socials">
+            <a href="https://discord.gg/Aa6eBEkUMk" target="_blank" aria-label="Discord">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            </a>
+            <a href="https://github.com/batemandev" target="_blank" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.37.6.1.82-.26.82-.58v-2.17c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.09 1.83 1.23 1.83 1.23 1.06 1.82 2.8 1.3 3.48.99.1-.77.41-1.3.75-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://youtube.com/@batemandev" target="_blank" aria-label="YouTube">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.querySelector('.mobile-menu');
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', function () {
+                this.classList.toggle('active');
+                document.querySelector('.nav-links').classList.toggle('active');
+            });
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const searchResults = document.getElementById('searchResults');
+
+        if (searchInput && searchBtn && searchResults) {
+            function buildSearchData() {
+                const data = [];
+                document.querySelectorAll('#serversGrid .card').forEach(card => {
+                    const img = card.querySelector('.card-img img');
+                    data.push({
+                        title: card.querySelector('h3').textContent.trim(),
+                        description: card.querySelector('.card-body p').textContent.trim(),
+                        type: 'server',
+                        image: img ? img.getAttribute('src') : '',
+                        link: card.href || '#servers',
+                        section: 'servers'
+                    });
+                });
+                document.querySelectorAll('#projectsGrid .project-card').forEach(card => {
+                    const img = card.querySelector('.card-img img');
+                    const btn = card.querySelector('.btn-card-primary, .btn-card-secondary');
+                    data.push({
+                        title: card.querySelector('h3').textContent.trim(),
+                        description: card.querySelector('.zz-text p').textContent.trim(),
+                        type: card.dataset.type || 'project',
+                        image: img ? img.getAttribute('src') : '',
+                        link: btn ? btn.href : '#projects',
+                        section: 'projects'
+                    });
+                });
+                return data;
+            }
+
+            const searchData = buildSearchData();
+
+            function performSearch(query) {
+                if (!query.trim()) { searchResults.classList.remove('show'); return; }
+                const q = query.toLowerCase();
+                const filtered = searchData.filter(item =>
+                    item.title.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    item.type.toLowerCase().includes(q)
+                );
+                displayResults(filtered);
+            }
+
+            function displayResults(results) {
+                if (results.length === 0) {
+                    searchResults.innerHTML = '<div class="no-results">No results found. Message @batemandev on Discord.</div>';
+                    searchResults.classList.add('show');
+                    return;
+                }
+                searchResults.innerHTML = results.map((item, i) => `
+                    <div class="search-result-item" data-index="${i}">
+                        <img src="${item.image}" alt="${item.title}" class="search-result-image" onerror="this.style.display='none'">
+                        <div class="search-result-content">
+                            <div class="search-result-title">${item.title}</div>
+                            <div class="search-result-type">${item.type}</div>
+                            <div class="search-result-description">${item.description}</div>
+                        </div>
+                    </div>`).join('');
+                searchResults.classList.add('show');
+            }
+
+            searchResults.addEventListener('click', e => {
+                e.stopPropagation();
+                const item = e.target.closest('.search-result-item');
+                if (!item) return;
+                const result = searchData[parseInt(item.dataset.index)];
+                if (result.link.startsWith('http')) window.open(result.link, '_blank');
+                else document.getElementById(result.section)?.scrollIntoView({ behavior: 'smooth' });
+                searchResults.classList.remove('show');
+                searchInput.value = '';
+            });
+
+            searchInput.addEventListener('input', e => performSearch(e.target.value));
+            searchBtn.addEventListener('click', () => performSearch(searchInput.value));
+            searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') performSearch(searchInput.value); });
+            document.addEventListener('click', e => {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) searchResults.classList.remove('show');
+            });
+        }
+
+        document.querySelectorAll('.portfolio-filter').forEach(group => {
+            group.addEventListener('click', e => {
+                const btn = e.target.closest('.filter-btn');
+                if (!btn) return;
+                group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                const gridId = group.nextElementSibling.id;
+                document.querySelectorAll(`#${gridId} .card`).forEach(card => {
+                    const status = card.dataset.status || card.dataset.type || '';
+                    card.style.display = (filter === 'all' || status === filter) ? '' : 'none';
+                });
+                let n = 0;
+                document.querySelectorAll(`#${gridId} .zz-item`).forEach(item => {
+                    const type = item.dataset.type || '';
+                    const show = filter === 'all' || type === filter;
+                    item.style.display = show ? '' : 'none';
+                    if (!show) return;
+                    const k = 'abc'[n++ % 3];
+                    item.classList.remove('zz-a', 'zz-b', 'zz-c');
+                    item.classList.add('zz-' + k);
+                    const media = item.querySelector('.zz-media'), text = item.querySelector('.zz-text');
+                    if (k === 'b') item.insertBefore(text, media); else item.insertBefore(media, text);
+                    item.classList.add('zz-in');
+                });
+            });
+        });
+
+        (function () {
+            const items = document.querySelectorAll('.zz-item');
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(e => e.classList.add('zz-in')); return; }
+            const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('zz-in'); io.unobserve(e.target); } }), { threshold: 0.18, rootMargin: '0px 0px -60px 0px' });
+            items.forEach(e => io.observe(e));
+        })();
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.section, .card, .skill-card, .scope-card, .tweet-card, .category-card').forEach(el => observer.observe(el));
+
+        const lightbox = document.createElement('div');
+        lightbox.className = 'lightbox-overlay';
+        lightbox.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close picture">&times;</button><img alt="">';
+        document.body.appendChild(lightbox);
+        const lightboxImg = lightbox.querySelector('img');
+
+        document.querySelectorAll('.tweet-media img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('active');
+            });
+        });
+        lightbox.addEventListener('click', e => {
+            if (e.target !== lightboxImg) {
+                lightbox.classList.remove('active');
+            }
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') lightbox.classList.remove('active');
+        });
+
+        document.querySelectorAll('.play-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                const wrap = btn.closest('.card-img');
+                const videoId = wrap.dataset.yt;
+                if (!videoId) return;
+                const iframe = document.createElement('iframe');
+                iframe.className = 'card-img-video';
+                iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+                iframe.title = 'YouTube video preview';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                wrap.querySelectorAll('picture, img, .card-overlay, .play-btn, .card-tag').forEach(el => el.remove());
+                wrap.appendChild(iframe);
+            });
+        });
+    </script>
+
+</body>
+</html>
